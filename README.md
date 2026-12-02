@@ -94,6 +94,12 @@ relative path. Keep the two in sync when plugin metadata changes.
 See [SUBMISSION.md](./SUBMISSION.md) for the checklist, the form at
 <https://platform.claude.com/plugins/submit>, and the exact values to enter.
 
+## Support and policies
+
+- [Support](https://namefi.io/agent-plugin-support)
+- [Terms of Service](https://namefi.io/tos)
+- [Privacy Policy](https://namefi.io/privacy)
+
 ## License
 
 MIT
