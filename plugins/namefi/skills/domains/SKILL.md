@@ -5,15 +5,20 @@ description: Search, register, and manage domain names and their DNS through Nam
 
 # Namefi domains
 
-This plugin bundles the Namefi MCP server, so its tools are already available as
-`mcp__plugin_namefi_api__*`. **Always prefer those tools over `curl`/REST.**
+This plugin bundles two Namefi MCP servers, so their tools are already available as
+`mcp__plugin_namefi_instant__*` and `mcp__plugin_namefi_api__*`. **Always prefer those
+tools over `curl`/REST.**
 
 ## Auth
 
-Every Namefi call is authenticated, including availability search and DNS reads —
-there is no anonymous access through MCP.
+Checking whether a name is free and looking up DNS need no sign-in:
+`plugin:namefi:instant` answers anonymously (`searchAvailability` for up to 20 names,
+`dnsOverHttp`). It says available true/false and carries no prices.
 
-If tools are missing or return 401/unauthorized:
+Everything else goes through `plugin:namefi:api` and is authenticated — prices,
+registration, the user's own domains, and editing DNS records.
+
+If the `api` tools are missing or return 401/unauthorized:
 
 1. Run `/mcp` and authenticate the `plugin:namefi:api` server — it supports OAuth 2.1
    + PKCE with dynamic client registration, so no pre-registered secret is needed.
@@ -28,8 +33,9 @@ Don't retry a failing tool more than once before surfacing the auth step to the 
 1. If the user is still choosing a name, use the suggestions tool — don't guess
    candidates and check them one at a time.
 2. Check availability first — never register a name the user hasn't seen priced.
-   The response carries the price, registrar, and the valid duration range; use
-   that range rather than assuming one.
+   The `api` response carries the price, registrar, and the valid duration range; use
+   that range rather than assuming one. The `instant` check only says free or taken,
+   so it can narrow a list before sign-in but can't stand in for the priced one.
 3. Confirm the exact name, duration, and price with the user before submitting an
    order. Registration spends real money and is not reversible.
 4. Register (`normalizedDomainName`, `durationInYears`, optional NFT-receiving

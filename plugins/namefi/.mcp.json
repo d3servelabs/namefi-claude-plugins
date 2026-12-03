@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "instant": {
+      "type": "http",
+      "url": "https://api.namefi.io/mcp-simple"
+    },
     "api": {
       "type": "http",
       "url": "https://api.namefi.io/mcp"
