@@ -25,12 +25,14 @@ way, so this is harmless; just don't expect both to coexist.
 
 | Component | What it does |
 | --- | --- |
+| MCP server `plugin:namefi:instant` | Namefi's no-sign-in MCP server (`https://api.namefi.io/mcp-simple`) — availability checks (free or taken, no prices) and DNS lookups only |
 | MCP server `plugin:namefi:api` | The hosted Namefi MCP server (`https://api.namefi.io/mcp`) — availability search, registration + order polling, DNS records, domain config, outbound lead-finding |
 | Skill `/namefi:domains` | Teaches Claude the MCP-first flow: confirm before spending, register → poll order, cart hand-off for human checkout, and the REST fallback table |
 
 ## Authentication
 
-The MCP server requires auth on **every** call, including availability search.
+`plugin:namefi:instant` needs no auth. `plugin:namefi:api` requires auth on **every**
+call, including its own priced availability search.
 
 - **OAuth (default, no setup):** run `/mcp`, pick `plugin:namefi:api`, authenticate in
   the browser. Until you do, the server loads but exposes no tools. The server supports OAuth 2.1 + PKCE with dynamic client registration.
